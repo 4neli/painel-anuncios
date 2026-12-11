@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Autorização — Painel de Anúncios</title>
+<link rel="icon" href="logo.png">
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d1d1b;background:#f7f6f2;line-height:1.55}
+  .wrap{max-width:640px;margin:0 auto;padding:48px 24px}
+  .card{background:#fff;border:1px solid #e4e2dc;border-radius:12px;padding:24px}
+  h1{font-size:22px;margin:0 0 8px}
+  p{color:#5d5d58;margin:0 0 16px}
+  textarea{width:100%;box-sizing:border-box;font:13px ui-monospace,Consolas,monospace;padding:10px;border:1px solid #d6d3cc;border-radius:8px;resize:none;background:#fafaf8}
+  button{margin-top:12px;font:inherit;padding:8px 16px;border:0;border-radius:8px;background:#2d5bff;color:#fff;cursor:pointer}
+  .erro{color:#8a1f1f}
+</style>
+</head>
+<body><div class="wrap"><div class="card" id="c">
+  <h1>Autorização recebida</h1>
+  <p>Copie o endereço abaixo e use no comando <code>node ml.mjs token "..."</code>. O código vale poucos minutos e só pode ser usado uma vez.</p>
+  <textarea id="url" rows="4" readonly></textarea>
+  <button id="b" type="button">Copiar</button>
+</div></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const c = document.getElementById('c');
+  if (q.get('error')) {
+    c.innerHTML = '<h1>Autorização não concluída</h1><p class="erro"></p>';
+    c.querySelector('p').textContent = q.get('error_description') || q.get('error');
+  } else if (!q.get('code')) {
+    c.innerHTML = '<h1>Nenhum código recebido</h1><p>Abra esta página pelo link de autorização do Mercado Livre.</p>';
+  } else {
+    const t = document.getElementById('url');
+    t.value = location.href;
+    document.getElementById('b').onclick = () => { t.select(); navigator.clipboard.writeText(t.value); document.getElementById('b').textContent = 'Copiado'; };
+  }
+</script>
+</body>
+</html>
