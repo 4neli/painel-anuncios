@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Anúncios — notas fiscais viram anúncios no Mercado Livre</title>
+<meta name="description" content="Painel que transforma notas fiscais de compra em anúncios no Mercado Livre: organiza os itens, prepara fotos e descrições e publica nas contas conectadas pelo próprio vendedor.">
+<link rel="icon" href="logo.png">
+<style>
+  :root{--ink:#1d1d1b;--muted:#5d5d58;--line:#e4e2dc;--bg:#f7f6f2;--accent:#2d5bff;--accent-ink:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  .top{display:flex;align-items:center;gap:12px;padding:16px 0}
+  .top img{width:40px;height:40px;border-radius:10px}
+  .top strong{font-size:18px}
+  .top nav{margin-left:auto;display:flex;gap:20px;font-size:14px}
+  .top nav a{color:var(--muted);text-decoration:none}
+  .hero{padding:64px 0 40px}
+  .hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 16px;max-width:720px}
+  .hero p{font-size:18px;color:var(--muted);max-width:640px;margin:0 0 24px}
+  .badge{display:inline-block;font-size:13px;background:#fff3cd;color:#6b4e00;border:1px solid #f0dc9a;padding:4px 10px;border-radius:999px;margin-bottom:20px}
+  h2{font-size:24px;margin:0 0 20px}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;counter-reset:s;padding:0;margin:0;list-style:none}
+  .steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .steps li::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:14px;margin-bottom:10px}
+  .steps b{display:block;margin-bottom:4px}
+  .steps span{color:var(--muted);font-size:14px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p,.card li{color:var(--muted);font-size:14px;margin:0}
+  .card ul{margin:0;padding-left:18px}
+  footer{padding:32px 0 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <img src="logo.png" alt="">
+  <strong>Painel de Anúncios</strong>
+  <nav><a href="#como-funciona">Como funciona</a><a href="#permissoes">Permissões</a><a href="privacidade.html">Privacidade</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="badge">Em desenvolvimento — acesso por convite</span>
+    <h1>Suas notas fiscais de compra viram anúncios prontos no Mercado Livre</h1>
+    <p>Envie as notas dos seus fornecedores. O painel organiza os itens, junta repetidos, prepara fotos e descrições técnicas e publica nas contas do Mercado Livre que você conectar. Depois mantém preço e estoque atualizados.</p>
+  </div>
+
+  <section id="como-funciona">
+    <h2>Como funciona</h2>
+    <ol class="steps">
+      <li><b>Enviar notas</b><span>PDF (DANFE) ou XML da NF-e dos fornecedores.</span></li>
+      <li><b>Organizar</b><span>Itens repetidos são unidos e as quantidades somadas; notas de estorno são separadas.</span></li>
+      <li><b>Fotos</b><span>Busca as fotos do produto no fornecedor e padroniza: fundo branco e formato quadrado.</span></li>
+      <li><b>Revisar</b><span>Título, categoria, atributos e descrição técnica sugeridos; o vendedor define preço e confere tudo.</span></li>
+      <li><b>Publicar</b><span>Publica pela API oficial do Mercado Livre e atualiza preço e estoque quando mudar.</span></li>
+    </ol>
+  </section>
+
+  <section id="permissoes">
+    <h2>Conexão com o Mercado Livre</h2>
+    <div class="grid2">
+      <div class="card"><h3>Autorização do próprio vendedor</h3><p>Cada vendedor conecta a sua conta pelo login oficial do Mercado Livre (OAuth). O painel nunca vê nem guarda a senha do Mercado Livre e o acesso pode ser revogado a qualquer momento nas configurações da conta.</p></div>
+      <div class="card"><h3>O que o painel faz na conta</h3><ul><li>Consultar os dados da conta e categorias</li><li>Enviar fotos dos produtos</li><li>Criar anúncios e descrições</li><li>Atualizar preço e estoque dos anúncios criados</li></ul></div>
+      <div class="card"><h3>Várias contas</h3><p>Um usuário pode conectar mais de uma conta do Mercado Livre e escolher em qual delas cada anúncio será publicado. Os dados de um usuário não ficam visíveis para outros.</p></div>
+      <div class="card"><h3>Segurança</h3><p>Os tokens de acesso ficam criptografados no servidor e são usados apenas para as ações pedidas pelo vendedor no painel.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  Painel de Anúncios · <a href="privacidade.html">Política de Privacidade</a><br>
+  Mercado Livre é marca de seus respectivos donos. Este painel é uma ferramenta independente que usa a API pública do Mercado Livre.
+</div></footer>
+</body>
+</html>
